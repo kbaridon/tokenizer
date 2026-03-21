@@ -17,7 +17,7 @@ module.exports = {
       url: "https://api.avax-test.network/ext/bc/C/rpc",
       chainId: 43113,
       accounts: process.env.PRIVATE_KEY ? [process.env.PRIVATE_KEY] : [],
-      gasPrice: 25000000000, // 25 nAVAX — minimum requis sur Fuji
+      gasPrice: 25000000000, // 25 nAVAX
     },
   },
 };

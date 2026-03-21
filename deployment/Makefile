@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 NODE  := . $$HOME/.nvm/nvm.sh --no-use 2>/dev/null; nvm use 22 --silent 2>/dev/null;
 
-.PHONY: all install compile deploy open stop clean fclean help
+.PHONY: all install compile deploy open clean fclean help
 
 all: install compile deploy open
 
@@ -10,7 +10,6 @@ help:
 	@echo "make compile  — compile the contract"
 	@echo "make deploy   — deploy to Avalanche Fuji"
 	@echo "make open     — open the interface"
-	@echo "make stop     — stop the PHP server"
 	@echo "make clean    — remove artifacts/cache"
 	@echo "make fclean   — remove artifacts/cache/node_modules"
 
@@ -23,7 +22,7 @@ compile:
 
 deploy:
 	@if [ ! -f .env ]; then \
-		echo "Error: .env not found. Create it with: echo 'PRIVATE_KEY=0x...' > .env"; \
+		echo "Error: .env not found." \
 		exit 1; \
 	fi
 	@$(NODE) npx hardhat run scripts/deploy.js --network fuji
@@ -39,11 +38,8 @@ open:
 	 open "http://localhost:8000/interface.php" 2>/dev/null || \
 	 echo "Open: http://localhost:8000/interface.php"
 
-stop:
-	@[ -f .server.pid ] && kill $$(cat .server.pid) 2>/dev/null && rm .server.pid && echo "Server stopped." || true
-
 clean:
 	rm -rf artifacts cache
 
 fclean: clean
-	rm -rf node_modules
+	rm -rf node_modules ../node_modules .server.pid deployed.json

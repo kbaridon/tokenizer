@@ -21,7 +21,6 @@ async function main() {
   console.log("\n🔍 View on Avascan:");
   console.log("   https://testnet.avascan.info/blockchain/c/token/" + token.target);
 
-  // Write deployed address for interface.php
   const outPath = path.resolve(__dirname, "../deployed.json");
   fs.writeFileSync(outPath, JSON.stringify({ address: token.target }, null, 2));
   console.log("\n📄 Address saved → run: make open");

@@ -1,5 +1,5 @@
 How does the token work ?
---> ERC20 already provides many native functions, allowing the token to be self-suficicient and secure. We deploy the token to a blockchain, and then, we can use it no matter where we are.
+--> ERC20 already provides many native functions, allowing the token to be self-suficicient and secure. We declare everything (and more) in the solidity file to change parameters... (for example: decimals should return 18, here it returns 2)
 Everything in the blockchain is public, so everyone can see what you do.
 Private companies (or users) secure the network by verifying all transactions.
 In exchange, they get ETH.
@@ -8,16 +8,13 @@ In exchange, they get ETH.
 What can we do with the token ?
 --> When creating the token, 100 KB42 are given to the adress that deploys the contract.
 --> You can then use every features of ERC20:
+	decimals:     Returns 2 — meaning 1 KB42 = 100 internal units (amounts shown as 1.xx KB42).
 	totalSupply:  Show the total number of KB42 in circulation (internal units, divide by 100 to get KB42).
 	balanceOf:    Show how much KB42 {user} currently owns.
 	transfer:     Transfer KB42 from the connected account to {user}. (no approval needed)
 	allowance:    Show how much KB42 {spender} can still use from {owner}. (after approval)
 	approve:      Approve {spender} to take {amount} KB42 from the connected account.
 	transferFrom: Transfer {amount} KB42 from {owner} to {spender} (requires prior approval).
-	decimals:     Returns 2 — meaning 1 KB42 = 100 internal units (amounts shown as 1.xx KB42).
-	name:         Show the name of the token.
-	symbol:       Show the ticker of the token.
---> Custom functions:
 	burn(amount):        Destroy {amount} internal units from your own balance (e.g. burn(150) = burn 1.50 KB42).
 	mint(to, amount):    Generate {amount} internal units to address {to}. Only the contract owner can call this.
 --> In a way, it's almost like a real money, but no one see value in it...
@@ -25,14 +22,12 @@ What can we do with the token ?
 
 How to deploy the token ?
 
-=== OPTION A — Hardhat (recommended, automated) ===
+=== OPTION A — Hardhat (automated) ===
 
 Requirements: Node.js installed, MetaMask configured on Fuji testnet (see below).
 
-1. Copy the env template and add your MetaMask private key:
-	cp .env.example .env
-	--> Open .env and replace "your_private_key_here" with your actual key.
-	    To export it: MetaMask > click your account name > ... (3 dots) > Account details > Export private key
+1. Add an .env file in /deployment : PRIVATE_KEY=...
+To have the private key: MetaMask > click your account name > Account details > Export private key
 
 2. Do "make"
 
@@ -95,7 +90,4 @@ Orange buttons: Executing this action will cost gas (fees)
 Notes on amounts
 --> The token uses 2 decimal places. This means:
 	1 KB42 = 100 internal units
-	To transfer 1.50 KB42 → enter 150
-	To burn 2.00 KB42    → enter 200
-	To mint 5.00 KB42    → enter 500
 --> Wallets and Avascan will display the correct human-readable value automatically.
