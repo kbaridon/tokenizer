@@ -25,6 +25,11 @@ Why using Solidity ?
 Info: The interface is vibe-coded: As it is not the goal of this project, it was only a way to have a visually great interface. (it does not change anything)
 
 
+Smart contract adress: 0x015FDDEf1ABd654734bb971EE63E772190fBD817 (it is the last test I did).
+Ticker: KB42, Name: kbaridon42
+Available at: https://testnet.avascan.info/blockchain/c/token/0x015FDDEf1ABd654734bb971EE63E772190fBD817 
+
+
 What will you find in this repo ?
 
 --> In ./code/: The code of the KB42 token.
